@@ -93,8 +93,9 @@ fn window_builder<'a>(app: &'a AppHandle, label: &str, effect: Option<Effect>) -
         builder = builder.data_directory(dir.join("webview"));
     }
     match effect {
-        // Translucency only works without a background color of its own; the interface then paints half-transparent itself.
-        Some(effect) => builder.transparent(true).effects(EffectsBuilder::new().effect(effect).build()),
+        // The interface paints half-transparent itself. The empty background color matters: newer versions of Tauri no longer
+        // clear a transparent window on their own, and it would stay white.
+        Some(effect) => builder.transparent(true).background_color(Color(0, 0, 0, 0)).effects(EffectsBuilder::new().effect(effect).build()),
         None => builder.background_color(BACKDROP),
     }
 }

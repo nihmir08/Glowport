@@ -385,6 +385,12 @@
     document.documentElement.lang = settings.lang;
   });
 
+  // Windows has to know the color mode as well: it paints Mica and Acrylic itself, and dark ones under a light
+  // interface look like grey fog. `null` follows the system.
+  $effect(() => {
+    if (inApp) void getCurrentWindow().setTheme(settings.mode === 'system' ? null : settings.mode).catch((e) => console.error('Color mode not passed on to the window', e));
+  });
+
   $effect(() => {
     const snapshot = $state.snapshot(settings);
     if (!ui.ready) return;
