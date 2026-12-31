@@ -2,6 +2,10 @@
 
 Each version is listed here under `## <version>`. The section becomes the release text on GitHub and in Glowport's update dialog.
 
+## 1.0.3
+
+- Light mode with a translucent window (Mica or Acrylic) is no longer grey when Windows itself is set to dark.
+
 ## 1.0.2
 
 - The installer and the uninstaller now show the Glowport icon.
